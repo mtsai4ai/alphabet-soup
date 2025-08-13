@@ -35,6 +35,15 @@ public class PuzzleLoader {
         return loadPuzzle(lnr);
     }
 
+    /**
+     * Loads a puzzle from the provided LineNumberReader.
+     * It reads the dimensions of the puzzle board, the letters of the board,
+     * and the list of words to search for in the puzzle.
+     *
+     * @param reader the LineNumberReader to read the puzzle data from
+     * @return a Puzzle object containing the loaded puzzle board and word list
+     * @throws IOException if an error occurs while reading from the reader
+     */
     public static Puzzle loadPuzzle(LineNumberReader reader) throws IOException {
         // 1. Read the first line to get the dimensions of the puzzle board
         int[] dimensions = parseDimensions(reader);
@@ -51,9 +60,17 @@ public class PuzzleLoader {
         return new Puzzle(new PuzzleBoard(width, height, board), wordList);
     }
 
+    /**
+     * Parses the dimensions of the puzzle board from the first line of the reader.
+     * The expected format is "(width)x(height)".
+     *
+     * @param lnr the LineNumberReader to read the dimensions from
+     * @return an array containing the width and height of the puzzle board
+     * @throws IOException if an error occurs while reading from the reader
+     */
     static int[] parseDimensions(LineNumberReader lnr) throws IOException {
         String dimensions = lnr.readLine();
-        //assuming the line is well-formed with the format "widthxheight"
+        //assuming the line is well-formed with the format "(width)x(height)"
         String[] parts = dimensions.split("x");
         if (parts.length != 2) {
             throw new IllegalArgumentException("Invalid dimensions format: " + dimensions);
@@ -63,6 +80,16 @@ public class PuzzleLoader {
         return new int[]{width, height};
     }
 
+    /**
+     * Parses the puzzle board from the next lines of the reader.
+     * Each line should contain characters separated by spaces.
+     *
+     * @param lnr    the LineNumberReader to read the board from
+     * @param width  the width of the puzzle board
+     * @param height the height of the puzzle board
+     * @return a 2D char array representing the puzzle board
+     * @throws IOException if an error occurs while reading from the reader
+     */
     static char[][] parseBoard(LineNumberReader lnr, int width, int height) throws IOException {
         char[][] board = new char[width][height];
         for (int row = 0; row < height; row++) {
@@ -75,6 +102,14 @@ public class PuzzleLoader {
         return board;
     }
 
+    /**
+     * Parses the list of words to search for in the puzzle from the remaining lines of the reader.
+     * Each line should contain a single word. Space can separate a compound word.
+     *
+     * @param lnr the LineNumberReader to read the word list from
+     * @return a List of Strings representing the words to search for
+     * @throws IOException if an error occurs while reading from the reader
+     */
     static List<String> parseWordList(LineNumberReader lnr) throws IOException {
         List<String> wordList = new ArrayList<>();
         String line;

@@ -160,8 +160,8 @@ public class PuzzleBoard {
      * It searches in horizontal, vertical, and diagonal directions.
      *
      * Implementation details:
-     *   The first attempt is to match the word in direction order as in the current code,
-     *   with each direction having its own forward and backward search.
+     *   The first attempt was to match the word in direction order as in the current code,
+     *   with each direction having its own forward and backward search algorithm.
      *   During the implementation, a common pattern emerged from the individual directional searches.
      *   This pattern was refactored into a single method {@link #match(Coordinate, String, int, int)}
      *   that underpins all directional searches. As such, the current method can be refactored into
