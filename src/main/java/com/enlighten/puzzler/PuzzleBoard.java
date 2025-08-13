@@ -20,9 +20,9 @@ public class PuzzleBoard {
      * @param height the height of the board
      * @param board  a 2D array representing the letters on the board
      */
-    public PuzzleBoard(int width, int height, char[][] board) {
-        this.width = width;
+    public PuzzleBoard(int height, int width, char[][] board) {
         this.height = height;
+        this.width = width;
         this.board = board;
     }
 
@@ -202,7 +202,7 @@ public class PuzzleBoard {
      * @param word          the word to match
      * @return the end position of the matched word or null if not found
      */
-    public Coordinate matchInHorizontal(Coordinate startPosition, String word) {
+    Coordinate matchInHorizontal(Coordinate startPosition, String word) {
         //forward search
         Coordinate endPostion = match(startPosition, word, 0, 1);
         if (endPostion != null) {
@@ -242,7 +242,7 @@ public class PuzzleBoard {
      * @param word          the word to match
      * @return the end position of the matched word or null if not found
      */
-    public Coordinate matchInDownRightDiagonal(Coordinate startPosition, String word) {
+    Coordinate matchInDownRightDiagonal(Coordinate startPosition, String word) {
         //forward search
         Coordinate endPostion = match(startPosition, word, 1, 1);
         if (endPostion != null) {
@@ -262,7 +262,7 @@ public class PuzzleBoard {
      * @param word          the word to match
      * @return the end position of the matched word or null if not found
      */
-    public Coordinate matchInDownLeftDiagonal(Coordinate startPosition, String word) {
+    Coordinate matchInDownLeftDiagonal(Coordinate startPosition, String word) {
         //forward search;
         Coordinate endPostion = match(startPosition, word, 1, -1);
         if (endPostion != null) {
@@ -285,10 +285,15 @@ public class PuzzleBoard {
      * @param colStep       the step in the column direction (1 for right, -1 for left, 0 for no change)
      * @return the end position of the matched word or null if not found
      */
-    public Coordinate match(Coordinate startPosition, String word, int rowStep, int colStep) {
+    Coordinate match(Coordinate startPosition, String word, int rowStep, int colStep) {
+        //prevent infinite loop
         if (rowStep == 0 && colStep == 0) {
-            //prevent infinite loop
             throw new IllegalArgumentException("rowStep and colStep cannot both be zero");
+        }
+
+        //validate rowStep and colStep
+        if (Math.abs(rowStep) > 1 || Math.abs(colStep) > 1) {
+            throw new IllegalArgumentException("rowStep and colStep can only be -1, 0, or 1");
         }
 
         //check if the word can fit in the given direction

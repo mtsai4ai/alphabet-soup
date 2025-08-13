@@ -24,9 +24,14 @@ class CoordinateTest {
         Coordinate coordinate2 = new Coordinate(3, 5);
         Coordinate coordinate3 = new Coordinate(4, 5);
 
+        assertEquals(coordinate1, coordinate1);
         assertEquals(coordinate1, coordinate2);
         assertNotEquals(coordinate1, coordinate3);
         assertNotEquals(coordinate2, coordinate3);
+
+        Coordinate coordinate = new Coordinate(7, 5);
+        assertNotEquals(new Object(), coordinate);
+        assertNotEquals(null, coordinate);
     }
 
     @Test

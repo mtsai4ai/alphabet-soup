@@ -29,7 +29,11 @@ class PuzzleLoaderTest {
         // Test with invalid input
         LineNumberReader lnr = new LineNumberReader(new StringReader("axb"));
         assertThrows(NumberFormatException.class, () -> PuzzleLoader.parseDimensions(lnr));
-        reader.close();
+        lnr.close();
+
+        LineNumberReader lnr2 = new LineNumberReader(new StringReader("5x"));
+        assertThrows(IllegalArgumentException.class, () -> PuzzleLoader.parseDimensions(lnr2));
+        lnr2.close();
     }
 
     @Test
@@ -94,6 +98,7 @@ class PuzzleLoaderTest {
             GOOD
             BYE
             ADD ON
+              
             """;
 
     private static final String puzzleMock = """

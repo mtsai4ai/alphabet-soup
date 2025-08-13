@@ -47,22 +47,22 @@ public class PuzzleLoader {
     public static Puzzle loadPuzzle(LineNumberReader reader) throws IOException {
         // 1. Read the first line to get the dimensions of the puzzle board
         int[] dimensions = parseDimensions(reader);
-        int width = dimensions[0];
-        int height = dimensions[1];
+        int height = dimensions[0];
+        int width = dimensions[1];
 
         // 2. Parse the board from the next lines
-        char[][] board = parseBoard(reader, width, height);
+        char[][] board = parseBoard(reader, height, width);
 
         // 3. Parse the word list from the remaining lines
         List<String> wordList = parseWordList(reader);
 
         // 4. Create and return a Puzzle object
-        return new Puzzle(new PuzzleBoard(width, height, board), wordList);
+        return new Puzzle(new PuzzleBoard(height, width, board), wordList);
     }
 
     /**
      * Parses the dimensions of the puzzle board from the first line of the reader.
-     * The expected format is "(width)x(height)".
+     * The expected format is "(rows)x(columns)".
      *
      * @param lnr the LineNumberReader to read the dimensions from
      * @return an array containing the width and height of the puzzle board
@@ -70,14 +70,14 @@ public class PuzzleLoader {
      */
     static int[] parseDimensions(LineNumberReader lnr) throws IOException {
         String dimensions = lnr.readLine();
-        //assuming the line is well-formed with the format "(width)x(height)"
+        //assuming the line is well-formed with the format "(rows)x(columns)"
         String[] parts = dimensions.split("x");
         if (parts.length != 2) {
             throw new IllegalArgumentException("Invalid dimensions format: " + dimensions);
         }
-        int width = Integer.parseInt(parts[0]);
-        int height = Integer.parseInt(parts[1]);
-        return new int[]{width, height};
+        int rows = Integer.parseInt(parts[0]);
+        int columns = Integer.parseInt(parts[1]);
+        return new int[]{rows, columns};
     }
 
     /**
@@ -90,8 +90,8 @@ public class PuzzleLoader {
      * @return a 2D char array representing the puzzle board
      * @throws IOException if an error occurs while reading from the reader
      */
-    static char[][] parseBoard(LineNumberReader lnr, int width, int height) throws IOException {
-        char[][] board = new char[width][height];
+    static char[][] parseBoard(LineNumberReader lnr, int height, int width) throws IOException {
+        char[][] board = new char[height][width];
         for (int row = 0; row < height; row++) {
             String line = lnr.readLine();
             //assuming the line is well-formed with the correct length as space-separated characters

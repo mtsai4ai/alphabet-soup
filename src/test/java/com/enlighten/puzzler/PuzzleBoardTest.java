@@ -21,8 +21,11 @@ class PuzzleBoardTest {
         assertEquals('A', realBoard.getLetter(0, 1));
         assertEquals('D', realBoard.getLetter(0, 3));
         assertEquals('O', realBoard.getLetter(4, 4));
-        assertThrows(IndexOutOfBoundsException.class,
-                () -> realBoard.getLetter(5, 5));
+
+        assertThrows(IndexOutOfBoundsException.class, () -> realBoard.getLetter(5, 5));
+        assertThrows(IndexOutOfBoundsException.class, () -> realBoard.getLetter(-1, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> realBoard.getLetter(0, -1));
+        assertThrows(IndexOutOfBoundsException.class, () -> realBoard.getLetter(0, 10));
     }
 
     @Test
@@ -198,6 +201,11 @@ class PuzzleBoardTest {
         assertThrows(IllegalArgumentException.class, () -> {
             realBoard.match(startPosition, word, 0, 0);
         }, "Expected IllegalArgumentException for invalid step values");
+
+        assertThrows(IllegalArgumentException.class, () -> realBoard.match(startPosition, word, 2, 0));
+        assertThrows(IllegalArgumentException.class, () -> realBoard.match(startPosition, word, 0, 2));
+        assertThrows(IllegalArgumentException.class, () -> realBoard.match(startPosition, word, -2, 0));
+        assertThrows(IllegalArgumentException.class, () -> realBoard.match(startPosition, word, 0, -2));
     }
 
     @Test
@@ -220,11 +228,16 @@ class PuzzleBoardTest {
 
         result = realBoard.search("");
         assertTrue(result.isEmpty());
+
+        result = realBoard.search((String)null);
+        assertTrue(result.isEmpty());
     }
 
     @Test
     public void testSearchWordList() {
         Map<String, List<Coordinate>> resultMap = realBoard.search(Collections.emptyList());
+        assertTrue(resultMap.isEmpty());
+        resultMap = realBoard.search((List<String>)null);
         assertTrue(resultMap.isEmpty());
 
         List<String> wordList = List.of("HELLO", "NO", "GOOD", "ADD NO");

@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Main class if to run the puzzle in a jar file
+ * Main class to run the puzzle in a jar file
  */
 public class Main {
     public static void main(String[] args) {
@@ -19,7 +19,7 @@ public class Main {
             Puzzle puzzle = PuzzleLoader.loadPuzzle(fileName);
             puzzle.solve();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Failed to load puzzle: " + e.getMessage());
         }
     }
 
