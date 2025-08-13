@@ -1,9 +1,6 @@
 package com.enlighten.puzzler;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Represents a puzzle board for word search puzzles.
@@ -69,7 +66,12 @@ public class PuzzleBoard {
      *         or an empty list if the word is not found.
      */
     public Map<String, List<Coordinate>> search(List<String> words) {
-        Map<String, List<Coordinate>> resultMap = new HashMap<>();
+        if (words == null || words.isEmpty()) {
+            return Collections.emptyMap();
+        }
+
+        //use LinkedHashMap to maintain insertion order
+        Map<String, List<Coordinate>> resultMap = new LinkedHashMap<>(words.size());
         for (String word : words) {
             List<Coordinate> result = search(word);
             resultMap.put(word, result);
