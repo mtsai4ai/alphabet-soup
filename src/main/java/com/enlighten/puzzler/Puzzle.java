@@ -43,11 +43,12 @@ public class Puzzle {
 
     /**
      * Solves the puzzle by searching for each word in the word list on the puzzle board.
-     * It prints the results to the console, showing the coordinates of each found word.
-     * If a word is not found, it indicates that as well.
+     * It returns a list of strings, each containing a word followed by its coordinates on the board.
+     * If a word is not found, "NOT FOUND" is appended to the string.
      *
-     * This method can be easily modified to return results in a different format
-     * as the puzzle lovers may like.
+     * The solution is printed to the console and also returned as a List of Strings.
+     *
+     * @return a List of Strings representing the results of the word search
      */
     public List<String> solve() {
         Map<String, List<Coordinate>> resultMap = puzzleBoard.search(wordList);
@@ -59,6 +60,8 @@ public class Puzzle {
             if (coordinates.isEmpty()) {;
                 s += "NOT FOUND";
             }
+
+            System.out.println(s);
             result.add(s);
         }
 

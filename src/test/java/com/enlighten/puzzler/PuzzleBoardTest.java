@@ -85,16 +85,6 @@ class PuzzleBoardTest {
         assertEquals(List.of(new Coordinate(0, 4), new Coordinate(4, 4)), result);
     }
 
-    @BeforeAll
-    public static void setUp() {
-        for (int row = 0; row < board.length; row++) {
-            for (int col = 0; col < board[row].length; col++) {
-                System.out.print(board[row][col] + " ");
-            }
-            System.out.println();
-        }
-    }
-
     private static final char[][] board = {
         {'H', 'A', 'S', 'D', 'A'},
         {'G', 'E', 'Y', 'B', 'D'},

@@ -10,6 +10,8 @@ import java.util.List;
  * PuzzleLoader is responsible for loading a puzzle from a text file.
  * It reads the dimensions of the puzzle board and the letters from the file.
  * It also reads the list of words to search for in the puzzle in the 3rd section of the file.
+ *
+ * Note: It is assumed the input file is well-formed.  Minimal validation is performed.
  */
 public class PuzzleLoader {
     //private constructor to prevent instantiation

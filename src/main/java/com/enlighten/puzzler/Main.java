@@ -17,10 +17,7 @@ public class Main {
 
         try {
             Puzzle puzzle = PuzzleLoader.loadPuzzle(fileName);
-            List<String> output = puzzle.solve();
-            for (String line : output) {
-                System.out.println(line);
-            }
+            puzzle.solve();
         } catch (IOException e) {
             e.printStackTrace();
         }
