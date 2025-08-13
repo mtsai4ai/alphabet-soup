@@ -1,16 +1,17 @@
 package com.enlighten.puzzler;
 
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.doReturn;
 
 class PuzzleBoardTest {
     PuzzleBoard realBoard = new PuzzleBoard(5,5, board);
+    String wordMock = "MOCK";
 
     @Test
     public void testLocateLetter() {
@@ -37,18 +38,82 @@ class PuzzleBoardTest {
     }
 
     @Test
+    public void testMatchInHorizontal() throws Exception {
+        PuzzleBoard spyBoard = Mockito.spy(realBoard);
+
+        Coordinate startPosition = new Coordinate(0, 1);
+        Coordinate expectedPosition = new Coordinate(2, 3);
+        doReturn(expectedPosition)
+                .when(spyBoard)
+                .match(any(Coordinate.class), anyString(), eq(0), eq(1));
+        Coordinate endPosition = spyBoard.matchInHorizontal(startPosition, wordMock);
+        assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
+    public void testMatchInHorizontalBackward() throws Exception {
+        PuzzleBoard spyBoard = Mockito.spy(realBoard);
+
+        Coordinate startPosition = new Coordinate(4, 3);
+        Coordinate expectedPosition = new Coordinate(0, 1);
+        doReturn(expectedPosition)
+                .when(spyBoard)
+                .match(any(Coordinate.class), anyString(), eq(0), eq(-1));
+        Coordinate endPosition = spyBoard.matchInHorizontal(startPosition, wordMock);
+        assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
+    public void testMatchInVertical() throws Exception {
+        PuzzleBoard spyBoard = Mockito.spy(realBoard);
+
+        Coordinate startPosition = new Coordinate(1, 0);
+        Coordinate expectedPosition = new Coordinate(3, 0);
+        doReturn(expectedPosition)
+                .when(spyBoard)
+                .match(any(Coordinate.class), anyString(), eq(1), eq(0));
+        Coordinate endPosition = spyBoard.matchInVertical(startPosition, wordMock);
+        assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
+    public void testMatchInVerticalBackward() throws Exception {
+        PuzzleBoard spyBoard = Mockito.spy(realBoard);
+
+        Coordinate startPosition = new Coordinate(3, 0);
+        Coordinate expectedPosition = new Coordinate(1, 0);
+        doReturn(expectedPosition)
+                .when(spyBoard)
+                .match(any(Coordinate.class), anyString(), eq(-1), eq(0));
+        Coordinate endPosition = spyBoard.matchInVertical(startPosition, wordMock);
+        assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
     public void testMatchDownRightDiagonal() throws Exception {
         PuzzleBoard spyBoard = Mockito.spy(realBoard);
 
         Coordinate startPosition = new Coordinate(0, 0);
         Coordinate expectedPosition = new Coordinate(4, 4);
-        String word = "HELLO";
+
         doReturn(new Coordinate(4,4))
                 .when(spyBoard)
-                .match(startPosition, word, 1, 1);
+                .match(startPosition, wordMock, 1, 1);
 
+        Coordinate endPosition = spyBoard.matchWord(startPosition, wordMock);
+        assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
+    public void testMatchDownRightDiagonalBackward() throws Exception {
+        PuzzleBoard spyBoard = Mockito.spy(realBoard);
+        Coordinate startPosition = new Coordinate(4, 4);
+        Coordinate expectedPosition = new Coordinate(0, 0);
+        String word = "M";
+        doReturn(new Coordinate(0,0))
+                .when(spyBoard)
+                .match(startPosition, word, -1, -1);
         Coordinate endPosition = spyBoard.matchWord(startPosition, word);
-        assertNotNull(endPosition);
         assertEquals(expectedPosition, endPosition);
     }
 
@@ -57,13 +122,61 @@ class PuzzleBoardTest {
         PuzzleBoard spyBoard = Mockito.spy(realBoard);
         Coordinate startPosition = new Coordinate(4, 0);
         Coordinate expectedPosition = new Coordinate(0, 4);
-        String word = "HELLO";
         doReturn(new Coordinate(0,4))
                 .when(spyBoard)
-                .match(startPosition, word, -1, 1);
-        Coordinate endPosition = spyBoard.matchWord(startPosition, word);
-        assertNotNull(endPosition);
+                .match(startPosition, wordMock, -1, 1);
+        Coordinate endPosition = spyBoard.matchWord(startPosition, wordMock);
         assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
+    public void testMatchDownLeftDiagonalBackward() throws Exception {
+        PuzzleBoard spyBoard = Mockito.spy(realBoard);
+        Coordinate startPosition = new Coordinate(0, 4);
+        Coordinate expectedPosition = new Coordinate(4, 0);
+        String word = "M";
+        doReturn(new Coordinate(4,0))
+                .when(spyBoard)
+                .match(startPosition, word, 1, -1);
+        Coordinate endPosition = spyBoard.matchWord(startPosition, word);
+        assertEquals(expectedPosition, endPosition);
+    }
+
+    @Test
+    public void testMatch() {
+        Coordinate startPosition = new Coordinate(4, 4);
+        Coordinate result = this.matchInAllDirections(startPosition, "NOTFOUND");
+        assertNull(result);
+
+        startPosition = new Coordinate(0, 0);
+        result = realBoard.match(startPosition, "HELLO", 1, 1);
+        assertEquals(new Coordinate(4, 4), result);
+
+        startPosition = new Coordinate(3, 4);
+        result = realBoard.match(startPosition, "NO", 1, 0);
+        assertEquals(new Coordinate(4, 4), result);
+
+        startPosition = new Coordinate(4, 0);
+        result = realBoard.match(startPosition, "GOOD", 0, 1);
+        assertEquals(new Coordinate(4, 3), result);
+
+        startPosition = new Coordinate(0, 4);
+        result = realBoard.match(startPosition, "ADDNO", 1, 0);
+        assertEquals(new Coordinate(4, 4), result);
+    }
+
+    private Coordinate matchInAllDirections(Coordinate startPosition, String word) {
+        for (int rowStep = -1; rowStep <= 1; rowStep++) {
+            for (int colStep = -1; colStep <= 1; colStep++) {
+                if (rowStep == 0 && colStep == 0) continue; // Skip no movement
+                Coordinate endPosition = realBoard.match(startPosition, word, rowStep, colStep);
+                if (endPosition != null) {
+                    return endPosition;
+                }
+            }
+        }
+
+        return null;
     }
 
     @Test

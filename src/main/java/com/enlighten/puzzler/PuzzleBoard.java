@@ -159,6 +159,15 @@ public class PuzzleBoard {
      * Matches a word starting from the given position in all possible directions.
      * It searches in horizontal, vertical, and diagonal directions.
      *
+     * Implementation details:
+     *   The first attempt is to match the word in direction order as in the current code,
+     *   with each direction having its own forward and backward search.
+     *   During the implementation, a common pattern emerged from the individual directional searches.
+     *   This pattern was refactored into a single method {@link #match(Coordinate, String, int, int)}
+     *   that underpins all directional searches. As such, the current method can be refactored into
+     *   for-loops over rowStep and colStep. But it has been kept as is to maintain the original
+     *   structure and clarity of the code.
+     *
      * @param startPosition the starting position of the word
      * @param word          the word to match
      * @return the end position of the matched word or null if not found
