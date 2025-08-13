@@ -1,0 +1,10 @@
+5x5
+H G J C G
+A E K V O
+S Y L B O
+D B Z L D
+A D D N O
+HELLO
+GOOD
+BYE
+ADD NO
