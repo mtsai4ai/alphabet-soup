@@ -3,7 +3,9 @@ package com.enlighten.puzzler;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -12,6 +14,16 @@ import static org.mockito.Mockito.doReturn;
 class PuzzleBoardTest {
     PuzzleBoard realBoard = new PuzzleBoard(5,5, board);
     String wordMock = "MOCK";
+
+    @Test
+    public void testGetLetter() {
+        assertEquals('H', realBoard.getLetter(0, 0));
+        assertEquals('A', realBoard.getLetter(0, 1));
+        assertEquals('D', realBoard.getLetter(0, 3));
+        assertEquals('O', realBoard.getLetter(4, 4));
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> realBoard.getLetter(5, 5));
+    }
 
     @Test
     public void testLocateLetter() {
@@ -180,6 +192,15 @@ class PuzzleBoardTest {
     }
 
     @Test
+    public void testMatchException() {
+        Coordinate startPosition = new Coordinate(0, 0);
+        String word = "HELLO";
+        assertThrows(IllegalArgumentException.class, () -> {
+            realBoard.match(startPosition, word, 0, 0);
+        }, "Expected IllegalArgumentException for invalid step values");
+    }
+
+    @Test
     public void testSearchWord() {
         List<Coordinate> result = realBoard.search("NOTFOUND");
         assertTrue(result.isEmpty(), "Expected empty result for 'NOTFOUND' but got: " + result);
@@ -196,6 +217,27 @@ class PuzzleBoardTest {
 
         result = realBoard.search("ADD NO");
         assertEquals(List.of(new Coordinate(0, 4), new Coordinate(4, 4)), result);
+
+        result = realBoard.search("");
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    public void testSearchWordList() {
+        Map<String, List<Coordinate>> resultMap = realBoard.search(Collections.emptyList());
+        assertTrue(resultMap.isEmpty());
+
+        List<String> wordList = List.of("HELLO", "NO", "GOOD", "ADD NO");
+        Map<String, List<Coordinate>> expectedMap = Map.of(
+            "HELLO", List.of(new Coordinate(0, 0), new Coordinate(4, 4)),
+            "NO", List.of(new Coordinate(3, 4), new Coordinate(4, 4)),
+            "GOOD", List.of(new Coordinate(4, 0), new Coordinate(4, 3)),
+            "ADD NO", List.of(new Coordinate(0, 4), new Coordinate(4, 4))
+        );
+
+        resultMap = realBoard.search(wordList);
+        assertEquals(expectedMap.size(), resultMap.size());
+        assertEquals(expectedMap, resultMap);
     }
 
     private static final char[][] board = {
